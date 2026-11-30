@@ -62,7 +62,6 @@ window.CONFIG = {
 
   photos: {
     heroMain:   "img/hero-color-ombre.jpg",   // tall hero photo: salon interior or signature color
-    heroDetail: "img/hero-shag-cut.jpg",   // small hero photo: close-up detail
     wigs:       "img/wigs-extensions.jpg",   // Wigs & Toppers specialty
     thinning:   "https://images.unsplash.com/photo-1596911647169-7085321c81b8?fm=jpg&q=70&w=1400&auto=format&fit=crop",  // Free Unsplash photo by Thalia Ruiz (unsplash.com/photos/6bqsO6F636w), loaded from Unsplash.
     // Before & after for Thinning Hair: add a REAL client's photos (with their permission) to both lines below
@@ -348,8 +347,7 @@ p{margin:0}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
 .hero-meta{margin-top:22px;font-size:.84rem;color:var(--muted)}
 .hero-media{position:relative;height:640px}
-.hero-media .ph-a{position:absolute;right:0;top:0;width:80%;height:86%}
-.hero-media .ph-b{position:absolute;left:0;bottom:0;width:46%;height:42%;box-shadow:0 0 0 12px var(--alabaster)}
+.hero-media .ph-a{position:absolute;right:0;top:0;width:100%;height:100%}
 .hero-badge{border-radius:var(--radius);position:absolute;left:3%;top:9%;background:#fff;padding:18px 22px;box-shadow:0 18px 40px -18px rgba(17,17,17,.25);text-align:center;z-index:2}
 .hero-badge .score{font-family:var(--serif);font-size:2.2rem;line-height:1}
 .hero-badge .stars{color:var(--red);letter-spacing:3px;font-size:.8rem;margin:6px 0 4px}
@@ -543,9 +541,8 @@ html.js .reveal .ph{clip-path:inset(100% -24px -24px -24px);transition:clip-path
 html.js .reveal.in .ph{clip-path:inset(-24px -24px -24px -24px)}
 html.js .reveal .ph img{scale:1.14;transition:transform 1.4s var(--ease),scale 1.8s var(--ease) .12s}
 html.js .reveal.in .ph img{scale:1}
-html.js .hero-media .ph-b{transition-delay:.45s}
 /* Parallax layers (moved by script) */
-.hero-media .ph-a,.hero-media .ph-b,.hero-badge{will-change:translate}
+.hero-media .ph-a,.hero-badge{will-change:translate}
 @media (prefers-reduced-motion:reduce){
   html.js .reveal .ph{clip-path:none;transition:none}
   html.js .reveal .ph img{scale:1;transition:none}
@@ -686,7 +683,6 @@ body.bk-open{overflow:hidden}
     </div>
     <div class="hero-media reveal d2">
       <div class="ph ph-a zoom" data-photo="heroMain" data-alt="Long copper-to-golden ombré color by Davis &amp; Company Salon" data-label="Photo · heroMain · salon interior or signature color"></div>
-      <div class="ph ph-b zoom" data-photo="heroDetail" data-alt="Layered shag cut with copper color, styled in front of Biolage products" data-label="Photo · heroDetail · close-up"></div>
       <div class="hero-badge" aria-label="Rated 5.0 on Vagaro">
         <div class="score" data-c="rating">5.0</div>
         <div class="stars" aria-hidden="true">★★★★★</div>
@@ -1171,7 +1167,6 @@ body.bk-open{overflow:hidden}
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hero = $('.hero'), layers = [
     { el: $('.hero-media .ph-a'), speed: -0.06 },
-    { el: $('.hero-media .ph-b'), speed: -0.17 },
     { el: $('.hero-badge'),       speed: -0.11 }
   ];
   if (!reduceMotion && hero) {
